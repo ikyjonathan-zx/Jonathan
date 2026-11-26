@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifky Jonathan Tambuwun — Website Profil Pribadi</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter untuk keterbacaan maksimal -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        deepforest: '#022c22',
+                        emeraldDark: '#064e3b',
+                        emeraldPrimary: '#10b981',
+                        emeraldBright: '#34d399',
+                        emeraldSoft: '#6ee7b7',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 4s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-12px)' },
+                        },
+                        glow: {
+                            '0%': { boxShadow: '0 0 25px rgba(16, 185, 129, 0.35), 0 0 50px rgba(5, 150, 105, 0.2)' },
+                            '100%': { boxShadow: '0 0 40px rgba(52, 211, 153, 0.6), 0 0 75px rgba(16, 185, 129, 0.35)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar Belakang Dasar Hijau Tua Pekat dengan Gradasi Kaya */
+        body {
+            background: radial-gradient(circle at 15% 15%, #065f46 0%, #064e3b 35%, #022c22 85%, #011c16 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Kartu Putih Transparan (Glassmorphism Kontras Tinggi) */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.11);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 12px 32px -4px rgba(1, 20, 15, 0.55);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        background 0.35s ease, 
+                        border-color 0.35s ease,
+                        box-shadow 0.35s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(110, 231, 183, 0.55);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -6px rgba(1, 24, 18, 0.7), 0 0 20px rgba(16, 185, 129, 0.18);
+        }
+
+        /* Kartu Kaca Gelap Khusus Ayat Alkitab & Narasi Panjang agar Teks Putih Sangat Kontras */
+        .glass-dark {
+            background: rgba(2, 34, 26, 0.65);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(110, 231, 183, 0.28);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Navigasi Sticky Glass */
+        .nav-glass {
+            background: rgba(2, 44, 34, 0.82);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        /* Animasi Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), 
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Garis Timeline Vertikal */
+        .timeline-line {
+            background: linear-gradient(180deg, #34d399 0%, #10b981 55%, rgba(255, 255, 255, 0.2) 100%);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #022c22;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #059669;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10b981;
+        }
+
+        /* Partikel Latar Belakang */
+        .ambient-orb {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(90px);
+            z-index: -1;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-400 selection:text-emerald-950">
+
+    <!-- Efek Cahaya Ambient Emerald di Latar Belakang -->
+    <div class="ambient-orb w-80 h-80 sm:w-[32rem] sm:h-[32rem] bg-emerald-500/20 -top-24 -left-24 animate-pulse-slow"></div>
+    <div class="ambient-orb w-72 h-72 sm:w-[28rem] sm:h-[28rem] bg-teal-400/15 top-1/2 -right-24 animate-pulse-slow" style="animation-delay: 2s;"></div>
+    <div class="ambient-orb w-80 h-80 bg-emerald-600/20 bottom-0 left-1/3 animate-pulse-slow" style="animation-delay: 4s;"></div>
+    <canvas id="particleCanvas" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
+
+    <!-- Toast Notification untuk Salin Kontak -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-emerald-950/95 border border-emerald-400/60 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 backdrop-blur-md">
+            <div class="w-8 h-8 rounded-full bg-emerald-500/25 flex items-center justify-center text-emerald-300">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p id="toastTitle" class="text-sm font-semibold text-white">Berhasil Disalin!</p>
+                <p id="toastMessage" class="text-xs text-emerald-200">Teks telah disalin ke papan klip.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigasi Sticky -->
+    <header class="fixed top-0 inset-x-0 z-40 nav-glass">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18">
+                <!-- Logo / Inisial -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-700 flex items-center justify-center text-emerald-950 font-display font-extrabold text-base shadow-lg shadow-emerald-500/25 group-hover:scale-105 transition-transform">
+                        RJ
+                    </div>
+                    <span class="font-display font-bold text-white tracking-tight text-base sm:text-lg">
+                        Rifky<span class="text-emerald-300">.</span>
+                    </span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                    <a href="#beranda" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all">Beranda</a>
+                    <a href="#all-about-me" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all">All about me</a>
+                    <a href="#pendidikan" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all">Pendidikan</a>
+                    <a href="#organisasi-prestasi" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all">Organisasi & Prestasi</a>
+                    <a href="#minat-bakat" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-white/90 hover:text-white hover:bg-white/10 transition-all">Minat & Keahlian</a>
+                    <a href="#hubungi" class="ml-2 px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-500 hover:bg-emerald-400 text-emerald-950 shadow-lg shadow-emerald-500/25 transition-all">Hubungi Saya</a>
+                </nav>
+
+                <!-- Tombol Menu Mobile -->
+                <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-white/10 border border-white/20 text-white hover:bg-white/20 transition-colors">
+                    <i class="fa-solid fa-bars text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden border-t border-white/15 bg-emerald-950/95 backdrop-blur-xl px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Beranda</a>
+            <a href="#all-about-me" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">All about me</a>
+            <a href="#pendidikan" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Riwayat Pendidikan</a>
+            <a href="#organisasi-prestasi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Organisasi & Prestasi</a>
+            <a href="#minat-bakat" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10">Minat, Bakat & Keahlian</a>
+            <a href="#hubungi" class="mobile-link block px-4 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500 text-emerald-950 text-center mt-2">Hubungi Saya</a>
+        </div>
+    </header>
+
+    <!-- Konten Utama -->
+    <main class="relative z-10 pt-24 sm:pt-28 pb-16">
+
+        <!-- 1. HERO SECTION -->
+        <section id="beranda" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16 sm:pb-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Kolom Foto Profil (Kiri pada Desktop, Atas pada Mobile) -->
+                <div class="lg:col-span-5 flex flex-col items-center">
+                    <div class="relative animate-float">
+                        <!-- Cincin Dekoratif Emerald -->
+                        <div class="absolute -inset-3 rounded-[2rem] bg-gradient-to-tr from-emerald-400 via-teal-300 to-white/60 opacity-45 blur-md"></div>
+                        <div class="relative p-2 rounded-[2rem] bg-white/15 backdrop-blur-md border-2 border-emerald-300/70 animate-glow">
+                            <div class="w-60 h-72 sm:w-72 sm:h-80 rounded-[1.5rem] overflow-hidden bg-emerald-950 relative">
+                                <img 
+                                    src="83621.png" 
+                                    alt="Foto Profil Rifky Jonathan Tambuwun" 
+                                    class="w-full h-full object-cover object-top transition-transform duration-700 hover:scale-105"
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x480/064e3b/ffffff?text=Rifky+Jonathan+Tambuwun';"
+                                >
+                                <!-- Overlay gradasi tipis di bagian bawah foto -->
+                                <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-emerald-950/70 to-transparent"></div>
+                            </div>
+                        </div>
+                        <!-- Badge Status Mengambang -->
+                        <div class="absolute -bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap px-4 py-1.5 rounded-full bg-emerald-950/95 border border-emerald-400/60 shadow-xl flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="text-xs font-semibold text-emerald-200 tracking-wide">Tanah Minahasa • Sulawesi Utara</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Identitas Utama & Ayat Alkitab -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/12 border border-white/25 backdrop-blur-md text-emerald-200 text-xs sm:text-sm font-medium">
+                        <i class="fa-solid fa-sparkles text-emerald-300"></i>
+                        <span>Profil Pribadi & Portofolio Organisasi</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.25rem] text-white leading-tight tracking-tight drop-shadow-sm">
+                            Rifky Jonathan <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-300 via-teal-200 to-white">Tambuwun</span>
+                        </h1>
+                        <p class="text-base sm:text-lg font-medium text-emerald-100 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Mahasiswa S1 Manajemen UNSRAT <span class="text-emerald-400 mx-1.5">•</span> Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon
+                        </p>
+                    </div>
+
+                    <!-- Info Singkat TTL & Domisili (Kontras Tinggi) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 max-w-2xl mx-auto lg:mx-0">
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 text-left">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/25 border border-emerald-300/35 flex items-center justify-center text-emerald-300 shrink-0">
+                                <i class="fa-solid fa-cake-candles text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-emerald-200/90 uppercase tracking-wider">Tempat, Tanggal Lahir</p>
+                                <p class="text-sm sm:text-base font-semibold text-white mt-0.5">Tomohon, 04 September 2007</p>
+                            </div>
+                        </div>
+
+                        <div class="glass-card rounded-2xl p-4 flex items-center gap-3.5 text-left">
+                            <div class="w-11 h-11 rounded-xl bg-emerald-500/25 border border-emerald-300/35 flex items-center justify-center text-emerald-300 shrink-0">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-medium text-emerald-200/90 uppercase tracking-wider">Domisili</p>
+                                <p class="text-sm sm:text-base font-semibold text-white mt-0.5">Sonder, Kab. Minahasa, Sulawesi Utara</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi Cepat -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-1">
+                        <a href="#all-about-me" class="px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-400 to-emerald-500 hover:from-emerald-300 hover:to-emerald-400 text-emerald-950 font-bold text-sm sm:text-base shadow-lg shadow-emerald-500/30 transition-all flex items-center gap-2">
+                            <span>Kenali Saya Lebih Dekat</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="#hubungi" class="px-6 py-3 rounded-2xl bg-white/12 hover:bg-white/20 border border-white/30 text-white font-semibold text-sm sm:text-base backdrop-blur-md transition-all flex items-center gap-2">
+                            <i class="fa-regular fa-paper-plane text-emerald-300"></i>
+                            <span>Hubungi Saya</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ayat Alkitab Pegangan Hidup (Glass Dark Kontras Tinggi agar Sangat Terbaca) -->
+            <div class="mt-14 sm:mt-16 grid grid-cols-1 md:grid-cols-2 gap-6 reveal">
+                <!-- Kolose 3:23 -->
+                <div class="glass-dark rounded-3xl p-6 sm:p-7 relative overflow-hidden group hover:border-emerald-300/60 transition-all">
+                    <div class="absolute top-4 right-5 text-emerald-400/15 text-5xl font-serif select-none">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold tracking-wide">
+                            <i class="fa-solid fa-book-bible mr-1.5 text-emerald-300"></i>Kolose 3:23
+                        </span>
+                    </div>
+                    <blockquote class="text-white text-base sm:text-lg font-medium leading-relaxed">
+                        “Apa pun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.”
+                    </blockquote>
+                </div>
+
+                <!-- Amsal 3:5-6 -->
+                <div class="glass-dark rounded-3xl p-6 sm:p-7 relative overflow-hidden group hover:border-emerald-300/60 transition-all">
+                    <div class="absolute top-4 right-5 text-emerald-400/15 text-5xl font-serif select-none">
+                        <i class="fa-solid fa-quote-right"></i>
+                    </div>
+                    <div class="flex items-center gap-2.5 mb-3">
+                        <span class="px-3 py-1 rounded-full bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 text-xs font-bold tracking-wide">
+                            <i class="fa-solid fa-book-bible mr-1.5 text-emerald-300"></i>Amsal 3:5–6
+                        </span>
+                    </div>
+                    <blockquote class="text-white text-base sm:text-lg font-medium leading-relaxed">
+                        “Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri. Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.”
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. BAGIAN "ALL ABOUT ME" -->
+        <section id="all-about-me" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 reveal">
+            <div class="glass-card rounded-[2rem] p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+                <!-- Aksen Garis Emerald di Sisi Atas -->
+                <div class="absolute top-0 inset-x-0 h-1.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent"></div>
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8 pb-6 border-b border-white/20">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-emerald-300 block mb-1.5">Cerita & Perjalanan</span>
+                        <h2 class="font-display font-extrabold text
