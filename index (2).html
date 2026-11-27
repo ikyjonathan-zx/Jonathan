@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rifky Jonathan Tambuwun | Profil Pribadi</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040B1A',
+                            900: '#071024',
+                            800: '#0A192F',
+                            700: '#112240',
+                            600: '#1D3557',
+                        },
+                        silver: {
+                            100: '#F8FAFC',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styling & Background */
+        body {
+            background-color: #060E1F;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Deep Navy & Ambient Mesh Glow */
+        .bg-navy-mesh {
+            background: 
+                radial-gradient(circle at 15% 15%, rgba(29, 53, 87, 0.45) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(148, 163, 184, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 50% 85%, rgba(17, 34, 64, 0.65) 0%, transparent 55%),
+                linear-gradient(135deg, #050C1B 0%, #0A192F 50%, #071226 100%);
+        }
+
+        /* Glassmorphism Putih Transparan dengan Kontras Tinggi untuk Keterbacaan */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.22);
+            box-shadow: 0 10px 35px -5px rgba(2, 6, 23, 0.65), inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), 
+                        border-color 0.35s ease, 
+                        box-shadow 0.35s ease,
+                        background 0.35s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(226, 232, 240, 0.48);
+            box-shadow: 0 18px 42px -8px rgba(2, 6, 23, 0.8), 0 0 24px rgba(203, 213, 225, 0.16), inset 0 1px 0 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-4px);
+        }
+
+        /* Darker inner glass for maximum text readability */
+        .glass-reading-panel {
+            background: linear-gradient(145deg, rgba(10, 25, 47, 0.72) 0%, rgba(255, 255, 255, 0.07) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(203, 213, 225, 0.25);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Silver Metalik Gradient Text dengan Efek Shimmer */
+        .metallic-text {
+            background: linear-gradient(
+                110deg,
+                #CBD5E1 0%,
+                #F8FAFC 25%,
+                #94A3B8 50%,
+                #F8FAFC 75%,
+                #CBD5E1 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: silverShimmer 5s linear infinite;
+        }
+
+        /* Silver Metalik Button / Badge */
+        .metallic-btn {
+            background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 48%, #94A3B8 100%);
+            color: #071024;
+            font-weight: 700;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 4px 20px rgba(203, 213, 225, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .metallic-btn::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -75%;
+            width: 50%;
+            height: 200%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 50%, rgba(255,255,255,0) 100%);
+            transform: rotate(25deg);
+            transition: left 0.65s ease;
+        }
+
+        .metallic-btn:hover::after {
+            left: 135%;
+        }
+
+        .metallic-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(226, 232, 240, 0.4);
+        }
+
+        /* Silver Metallic Profile Frame */
+        .metallic-ring {
+            background: conic-gradient(from 0deg, #94A3B8, #F8FAFC, #64748B, #E2E8F0, #94A3B8);
+            animation: spinSlow 9s linear infinite;
+        }
+
+        /* Keyframe Animations */
+        @keyframes silverShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        @keyframes spinSlow {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.45; transform: scale(1); }
+            50% { opacity: 0.85; transform: scale(1.06); }
+        }
+
+        @keyframes pageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(22px) scale(0.985);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes staggerReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes timelineGrow {
+            0% { height: 0%; opacity: 0.2; }
+            100% { height: 100%; opacity: 1; }
+        }
+
+        @keyframes orbitFloat {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(6px, -8px) rotate(1.5deg); }
+            66% { transform: translate(-5px, -4px) rotate(-1.5deg); }
+        }
+
+        .animate-float {
+            animation: floatGentle 4.8s ease-in-out infinite;
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 4s ease-in-out infinite;
+        }
+
+        .page-active {
+            display: block;
+            animation: pageEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .page-hidden {
+            display: none;
+        }
+
+        /* Staggered item animations when page becomes active */
+        .page-active .stagger-1 { opacity: 0; animation: staggerReveal 0.6s ease-out 0.08s forwards; }
+        .page-active .stagger-2 { opacity: 0; animation: staggerReveal 0.6s ease-out 0.18s forwards; }
+        .page-active .stagger-3 { opacity: 0; animation: staggerReveal 0.6s ease-out 0.28s forwards; }
+        .page-active .stagger-4 { opacity: 0; animation: staggerReveal 0.6s ease-out 0.38s forwards; }
+        .page-active .stagger-5 { opacity: 0; animation: staggerReveal 0.6s ease-out 0.48s forwards; }
+        .page-active .stagger-6 { opacity: 0; animation: staggerReveal 0.6s ease-out 0.58s forwards; }
+
+        /* Timeline animated vertical metallic beam */
+        .timeline-beam {
+            background: linear-gradient(180deg, #F8FAFC 0%, #94A3B8 50%, rgba(148, 163, 184, 0.15) 100%);
+            animation: timelineGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Floating skill pills animation on Page 3 */
+        .skill-float-1 { animation: orbitFloat 5.5s ease-in-out infinite; }
+        .skill-float-2 { animation: orbitFloat 6.2s ease-in-out 0.7s infinite; }
+        .skill-float-3 { animation: orbitFloat 5.8s ease-in-out 1.4s infinite; }
+
+        /* Navigation active indicator */
+        .nav-pill-active {
+            background: linear-gradient(135deg, rgba(248, 250, 252, 0.22) 0%, rgba(148, 163, 184, 0.14) 100%);
+            border: 1px solid rgba(248, 250, 252, 0.45);
+            color: #FFFFFF;
+            box-shadow: 0 0 18px rgba(226, 232, 240, 0.2);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #060E1F;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #94A3B8, #475569);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-navy-mesh font-sans antialiased selection:bg-silver-300 selection:text-navy-900">
+
+    <!-- Background Interactive Constellation / Particle Canvas -->
+    <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Ambient Glowing Orbs (Deep Navy & Metallic Silver) -->
+    <div class="fixed top-20 -left-24 w-80 h-80 bg-silver-300/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
+    <div class="fixed bottom-16 -right-24 w-96 h-96 bg-blue-400/10 rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0" style="animation-delay: 2s;"></div>
+
+    <!-- Top Sticky Glassmorphic Navigation Bar (3 Pages) -->
+    <header class="sticky top-0 z-50 border-b border-silver-200/15 bg-navy-950/75 backdrop-blur-xl">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:h-20 gap-3">
+                
+                <!-- Brand / Monogram -->
+                <button onclick="switchPage(1)" class="flex items-center justify-between md:justify-start gap-3 text-left group focus:outline-none">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-silver-100 via-silver-300 to-silver-500 p-[1.5px] shadow-lg group-hover:scale-105 transition-transform">
+                            <div class="w-full h-full rounded-[10px] bg-navy-900 flex items-center justify-center font-heading font-extrabold text-sm tracking-wider text-silver-100">
+                                RJT
+                            </div>
+                        </div>
+                        <div>
+                            <span class="block font-heading font-bold text-base sm:text-lg tracking-tight text-white group-hover:text-silver-200 transition-colors">
+                                Rifky Jonathan Tambuwun
+                            </span>
+                            <span class="block text-[11px] uppercase tracking-widest text-silver-300/80">
+                                Personal Portfolio
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Page Counter Badge -->
+                    <span id="mobilePageBadge" class="md:hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-white/10 border border-silver-200/25 text-silver-100">
+                        Page 1 / 3
+                    </span>
+                </button>
+
+                <!-- 3-Page Navigation Controls -->
+                <nav aria-label="Navigasi Halaman" class="grid grid-cols-3 md:flex items-center gap-1.5 sm:gap-2 bg-white/5 p-1.5 rounded-2xl border border-silver-200/15">
+                    <button id="nav-btn-1" onclick="switchPage(1)" class="nav-btn nav-pill-active px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium text-silver-200 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-astronaut text-silver-200"></i>
+                        <span class="truncate">1. All About Me</span>
+                    </button>
+                    <button id="nav-btn-2" onclick="switchPage(2)" class="nav-btn px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium text-silver-200 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-graduation-cap text-silver-200"></i>
+                        <span class="truncate">2. Perjalanan & Prestasi</span>
+                    </button>
+                    <button id="nav-btn-3" onclick="switchPage(3)" class="nav-btn px-3 py-2 sm:px-4 sm:py-2 rounded-xl text-xs sm:text-sm font-medium text-silver-200 hover:text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-sparkles text-silver-200"></i>
+                        <span class="truncate">3. Minat & Kontak</span>
+                    </button>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 flex-grow max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 1: HERO, AYAT ALKITAB & ALL ABOUT ME                             -->
+        <!-- ===================================================================== -->
+        <section id="page-1" class="page-active space-y-8 sm:space-y-10">
+            
+            <!-- Hero Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden stagger-1">
+                <!-- Decorative metallic corner accent -->
+                <div class="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-silver-200/15 via-transparent to-transparent rounded-bl-full pointer-events-none"></div>
+
+                <div class="flex flex-col lg:flex-row items-center gap-8 lg:gap-12">
+                    
+                    <!-- Profile Photo with Metallic Silver Animated Ring -->
+                    <div class="relative flex-shrink-0 animate-float">
+                        <!-- Outer glow -->
+                        <div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-silver-400/30 via-white/20 to-silver-300/30 blur-xl animate-pulse-glow"></div>
+                        
+                        <!-- Rotating Metallic Border -->
+                        <div class="relative w-44 h-44 sm:w-52 sm:h-52 rounded-full p-[4px] metallic-ring shadow-2xl">
+                            <div class="w-full h-full rounded-full overflow-hidden bg-navy-800 border-2 border-navy-900">
+                                <!-- KODE HTML FOTO PROFIL: Ganti 'foto-profil.jpg' sesuai nama file foto Anda di folder yang sama -->
+                                <img 
+                                    src="foto-profil.jpg" 
+                                    onerror="this.onerror=null; this.src='103188.webp';"
+                                    alt="Foto Profil Rifky Jonathan Tambuwun" 
+                                    class="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-500"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Floating Verified / Status Pill -->
+                        <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap px-3.5 py-1 rounded-full bg-navy-900/95 border border-silver-200/40 shadow-lg flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span class="text-xs font-semibold tracking-wide text-silver-100">Tomohon • Minahasa</span>
+                        </div>
+                    </div>
+
+                    <!-- Hero Identity Info -->
+                    <div class="flex-1 text-center lg:text-left space-y-4">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-silver-200/25 text-xs sm:text-sm font-medium text-silver-100">
+                            <i class="fa-solid fa-star text-silver-200"></i>
+                            <span>Profil Pribadi & Portofolio</span>
+                        </div>
+
+                        <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight metallic-text">
+                            Rifky Jonathan Tambuwun
+                        </h1>
+
+                        <p class="text-base sm:text-lg font-medium text-silver-100/95 leading-relaxed">
+                            Mahasiswa S1 Manajemen FEB UNSRAT • Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon
+                        </p>
+
+                        <!-- Place/Date of Birth & Domicile Pills -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-navy-900/65 border border-silver-200/20 text-left">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-silver-200/25 flex items-center justify-center flex-shrink-0 text-silver-100">
+                                    <i class="fa-solid fa-calendar-days"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-wider text-silver-300 font-semibold">Tempat, Tanggal Lahir</span>
+                                    <span class="block text-sm sm:text-base font-semibold text-white">TOMOHON, 04 September 2007</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-navy-900/65 border border-silver-200/20 text-left">
+                                <div class="w-10 h-10 rounded-xl bg-white/10 border border-silver-200/25 flex items-center justify-center flex-shrink-0 text-silver-100">
+                                    <i class="fa-solid fa-location-dot"></i>
+                                </div>
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-wider text-silver-300 font-semibold">Domisili</span>
+                                    <span class="block text-sm sm:text-base font-semibold text-white">Sonder, Kab. Minahasa, Sulawesi Utara</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Bible Verses Section (Kolose 3:23 & Amsal 3:5-6) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 stagger-2">
+                <!-- Kolose 3:23 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-silver-200/30 text-xs font-bold tracking-wider uppercase text-silver-100">
+                            <i class="fa-solid fa-book-bible text-silver-200"></i>
+                            Kolose 3:23
+                        </span>
+                        <i class="fa-solid fa-quote-right text-2xl text-silver-300/25"></i>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-white leading-relaxed italic">
+                        “Apapun juga yang kamu perbuat, perbuatlah dengan segenap hatimu seperti untuk Tuhan dan bukan untuk manusia.”
+                    </p>
+                </div>
+
+                <!-- Amsal 3:5-6 -->
+                <div class="glass-card rounded-3xl p-6 sm:p-7 relative overflow-hidden flex flex-col justify-between">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-silver-200/30 text-xs font-bold tracking-wider uppercase text-silver-100">
+                            <i class="fa-solid fa-book-bible text-silver-200"></i>
+                            Amsal 3:5-6
+                        </span>
+                        <i class="fa-solid fa-quote-right text-2xl text-silver-300/25"></i>
+                    </div>
+                    <p class="text-base sm:text-lg font-medium text-white leading-relaxed italic">
+                        “Percayalah kepada TUHAN dengan segenap hatimu, dan janganlah bersandar kepada pengertianmu sendiri. Akuilah Dia dalam segala lakumu, maka Ia akan meluruskan jalanmu.”
+                    </p>
+                </div>
+            </div>
+
+            <!-- "All about me" Narrative Section -->
+            <div class="glass-reading-panel rounded-3xl p-6 sm:p-10 stagger-3">
+                <div class="flex items-center gap-3.5 mb-6 pb-4 border-b border-silver-200/20">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center shadow-md">
+                        <i class="fa-solid fa-feather-pointed text-lg"></i>
+                    </div>
+                    <div>
+                        <h2 class="font-heading text-2xl sm:text-3xl font-extrabold metallic-text">
+                            All about me
+                        </h2>
+                        <p class="text-xs sm:text-sm text-silver-300">Kisah, Dedikasi Pelayanan, dan Eksplorasi Akademik</p>
+                    </div>
+                </div>
+
+                <div class="space-y-5 text-slate-100 text-base sm:text-[17px] leading-[1.85] font-normal tracking-wide">
+                    <p>
+                        Halo! Perkenalkan, saya <strong class="text-white font-semibold">Rifky Jonathan Tambuwun</strong>, lahir di Tomohon pada 04 September 2007. Sebagai anak muda yang tumbuh di Tanah Minahasa, saya selalu percaya bahwa masa muda adalah waktu terbaik untuk terus belajar, aktif bertumbuh, dan memberikan kontribusi positif bagi lingkungan sekitar. Perjalanan saya dalam dunia organisasi mulai terasah secara nyata saat dipercaya mengemban tugas sebagai <span class="text-silver-100 font-medium underline decoration-silver-300/40 underline-offset-4">Koordinator Bidang Pelayanan SMA Negeri 1 Tomohon masa bakti 2024–2025</span>. Dari pengalaman di lingkungan sekolah tersebut, saya belajar banyak tentang kerja sama tim, kedisiplinan, serta bagaimana merancang kegiatan yang bermanfaat bagi sesama pelajar.
+                    </p>
+
+                    <p>
+                        Langkah tersebut kemudian membawa saya bertumbuh ke ruang lingkup yang lebih luas di tingkat kota. Pada masa bakti 2025–2026, saya dipercaya menjabat sebagai <span class="text-silver-100 font-medium underline decoration-silver-300/40 underline-offset-4">Koordinator Bidang Pelayanan Umum dan Media Center Pelayanan Siswa Kristen Kota Tomohon</span>, di mana saya banyak terlibat dalam koordinasi program pelayanan sekaligus pengelolaan informasi dan media komunikasi. Kepercayaan serta proses belajar yang terus berjalan akhirnya mengantarkan saya pada tanggung jawab yang lebih besar, yaitu mengemban amanah sebagai <strong class="text-white font-semibold">Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon dari tahun 2026 hingga saat ini</strong>. Peran ini melatih saya untuk semakin sigap dalam memimpin, membangun komunikasi yang baik dengan banyak orang, dan memastikan setiap rencana berjalan dengan tertata.
+                    </p>
+
+                    <p>
+                        Di samping kesibukan berorganisasi dan melayani, saya juga memiliki ketertarikan yang besar di bidang ilmu pengetahuan dan eksplorasi akademik. Rasa ingin tahu serta ketekunan dalam belajar membawa saya meraih <strong class="text-white font-semibold">Honorable Mention 1 Olimpiade Sains Nasional Tingkat Kabupaten/Kota Bidang Biologi pada tahun 2023</strong>, dan kembali berprestasi dengan meraih <strong class="text-white font-semibold">Honorable Mention 2 Olimpiade Sains Nasional Tingkat Kabupaten/Kota Bidang Astronomi pada tahun 2024</strong>. Bagi saya, perpaduan antara pengalaman organisasi, pengelolaan media center, dan ketertarikan pada dunia sains membentuk cara berpikir yang seimbang—menjadikan saya pribadi yang teliti terhadap detail, komunikatif, terbuka pada hal-hal baru, dan selalu antusias menghadapi setiap tantangan ke depan.
+                    </p>
+                </div>
+
+                <!-- Navigation CTA to Page 2 -->
+                <div class="mt-8 pt-6 border-t border-silver-200/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <span class="text-sm text-silver-300">Halaman 1 dari 3 • Profil & Cerita Singkat</span>
+                    <button onclick="switchPage(2)" class="metallic-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5">
+                        <span>Lanjut ke Pendidikan & Organisasi</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 2: RIWAYAT PENDIDIKAN, PENGALAMAN ORGANISASI & PRESTASI AKADEMIK -->
+        <!-- ===================================================================== -->
+        <section id="page-2" class="page-hidden space-y-8 sm:space-y-10">
+            
+            <!-- Page 2 Header Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 stagger-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-silver-200/25 text-xs font-semibold uppercase tracking-wider text-silver-200 mb-2">
+                            <i class="fa-solid fa-timeline"></i> Jejak Langkah & Pencapaian
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold metallic-text">
+                            Pendidikan, Organisasi & Prestasi
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="switchPage(1)" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-silver-200/25 text-xs sm:text-sm font-semibold text-white transition-all">
+                            <i class="fa-solid fa-arrow-left mr-1.5"></i> Page 1
+                        </button>
+                        <button onclick="switchPage(3)" class="metallic-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+                            Page 3 <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Two-Column Responsive Grid for Education & Organization -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- COLUMN 1: RIWAYAT PENDIDIKAN -->
+                <div class="glass-reading-panel rounded-3xl p-6 sm:p-8 stagger-2">
+                    <div class="flex items-center gap-3.5 mb-7">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-graduation-cap text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">Riwayat Pendidikan</h3>
+                            <p class="text-xs text-silver-300">Perjalanan Akademik dari Dasar hingga Perguruan Tinggi</p>
+                        </div>
+                    </div>
+
+                    <!-- Animated Vertical Timeline -->
+                    <div class="relative pl-7 space-y-6">
+                        <!-- Glowing Silver Timeline Line -->
+                        <div class="absolute left-[11px] top-2 bottom-2 w-[2px] timeline-beam rounded-full"></div>
+
+                        <!-- Current University (Highlighted) -->
+                        <div class="relative group">
+                            <span class="absolute -left-[23px] top-1.5 w-4 h-4 rounded-full bg-silver-100 border-4 border-navy-800 shadow-[0_0_12px_#F8FAFC] group-hover:scale-125 transition-transform"></span>
+                            <div class="p-4 sm:p-5 rounded-2xl bg-white/12 border border-silver-100/40 shadow-lg">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-silver-100 text-navy-900 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                                    Sekarang • Mahasiswa Aktif
+                                </span>
+                                <h4 class="font-heading font-bold text-base sm:text-lg text-white leading-snug">
+                                    Universitas Sam Ratulangi Manado
+                                </h4>
+                                <p class="text-sm text-silver-100 mt-1 font-medium">
+                                    Fakultas Ekonomi dan Bisnis • Program Studi S1 Manajemen
+                                </p>
+                                <p class="text-xs text-silver-300 mt-1">
+                                    Status: Mahasiswa Manajemen
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- SMA -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-300 border-2 border-navy-900 group-hover:scale-125 transition-transform"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300 uppercase tracking-wider">Sekolah Menengah Atas</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    SMA NEGERI 1 TOMOHON
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- SMP -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-300 border-2 border-navy-900 group-hover:scale-125 transition-transform"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300 uppercase tracking-wider">Sekolah Menengah Pertama</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    SMP NEGERI 1 SONDER
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- SD -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-300 border-2 border-navy-900 group-hover:scale-125 transition-transform"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300 uppercase tracking-wider">Sekolah Dasar</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    SD GMIM SENDANGAN SONDER
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- TK/PAUD -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-400 border-2 border-navy-900 group-hover:scale-125 transition-transform"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300 uppercase tracking-wider">Pendidikan Anak Usia Dini</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    TK/PAUD GMIM IMANUEL SENDANGAN SONDER
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- COLUMN 2: PENGALAMAN ORGANISASI -->
+                <div class="glass-reading-panel rounded-3xl p-6 sm:p-8 stagger-3">
+                    <div class="flex items-center gap-3.5 mb-7">
+                        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center shadow-lg">
+                            <i class="fa-solid fa-users-gear text-lg"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">Pengalaman Organisasi</h3>
+                            <p class="text-xs text-silver-300">Kepemimpinan, Pelayanan & Media Komunikasi</p>
+                        </div>
+                    </div>
+
+                    <div class="relative pl-7 space-y-5">
+                        <!-- Glowing Silver Timeline Line -->
+                        <div class="absolute left-[11px] top-2 bottom-2 w-[2px] timeline-beam rounded-full"></div>
+
+                        <!-- Org 1 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[23px] top-1.5 w-4 h-4 rounded-full bg-silver-100 border-4 border-navy-800 shadow-[0_0_12px_#F8FAFC]"></span>
+                            <div class="p-4 rounded-2xl bg-white/12 border border-silver-100/35">
+                                <span class="inline-block px-2.5 py-0.5 rounded-full bg-silver-100 text-navy-900 text-[11px] font-extrabold uppercase tracking-wider mb-1.5">
+                                    2026 – Sekarang
+                                </span>
+                                <h4 class="font-heading font-bold text-base text-white">
+                                    Wakil Ketua Pelayanan Siswa Kristen Kota Tomohon
+                                </h4>
+                                <p class="text-xs sm:text-sm text-silver-200 mt-1">
+                                    Memimpin koordinasi pelayanan tingkat kota, membangun komunikasi strategis, dan memastikan program berjalan tertata.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Org 2 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-300 border-2 border-navy-900"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300">Masa Bakti 2025 – 2026</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    Koordinator Bidang Pelayanan Umum dan Media Center Pelayanan Siswa Kristen Kota Tomohon
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- Org 3 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-300 border-2 border-navy-900"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300">Masa Bakti 2024 – 2025</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    Koordinator Bidang Pelayanan SMA Negeri 1 Tomohon
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- Org 4 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-300 border-2 border-navy-900"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300">2023 – 2024</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    Anggota OSIS SMA NEGERI 1 TOMOHON
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- Org 5 -->
+                        <div class="relative group">
+                            <span class="absolute -left-[22px] top-2 w-3.5 h-3.5 rounded-full bg-silver-400 border-2 border-navy-900"></span>
+                            <div class="p-4 rounded-2xl bg-white/5 hover:bg-white/10 border border-silver-200/15 transition-colors">
+                                <span class="text-xs font-semibold text-silver-300">2019 – 2020</span>
+                                <h4 class="font-heading font-bold text-base text-white mt-0.5">
+                                    Anggota OSIS SMP NEGERI 1 SONDER
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Prestasi Akademik Section -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 stagger-4">
+                <div class="flex items-center gap-3.5 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-award text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">Prestasi Akademik</h3>
+                        <p class="text-xs sm:text-sm text-silver-300">Eksplorasi Ilmu Pengetahuan & Olimpiade Sains Nasional</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Achievement 1: Honorable Mention 1 Biologi -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-navy-900/75 border border-silver-200/30 hover:border-silver-100/60 transition-all flex items-start gap-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-silver-100 via-silver-300 to-silver-500 text-navy-900 flex items-center justify-center flex-shrink-0 font-heading font-extrabold text-lg shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-dna"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-silver-200/30 text-xs font-bold text-silver-100 mb-2">
+                                Tahun 2023 • Bidang Biologi
+                            </span>
+                            <h4 class="font-heading text-lg sm:text-xl font-extrabold text-white">
+                                Honorable Mention 1
+                            </h4>
+                            <p class="text-sm sm:text-base text-silver-200 mt-1">
+                                Olimpiade Sains Nasional (OSN) Tingkat Kabupaten/Kota Bidang Biologi
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Achievement 2: Honorable Mention 2 Astronomi -->
+                    <div class="p-5 sm:p-6 rounded-2xl bg-navy-900/75 border border-silver-200/30 hover:border-silver-100/60 transition-all flex items-start gap-4 group">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-silver-100 via-silver-300 to-silver-500 text-navy-900 flex items-center justify-center flex-shrink-0 font-heading font-extrabold text-lg shadow-md group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-meteor"></i>
+                        </div>
+                        <div>
+                            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/10 border border-silver-200/30 text-xs font-bold text-silver-100 mb-2">
+                                Tahun 2024 • Bidang Astronomi
+                            </span>
+                            <h4 class="font-heading text-lg sm:text-xl font-extrabold text-white">
+                                Honorable Mention 2
+                            </h4>
+                            <p class="text-sm sm:text-base text-silver-200 mt-1">
+                                Olimpiade Sains Nasional (OSN) Tingkat Kabupaten/Kota Bidang Astronomi
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Page 2 Navigation -->
+                <div class="mt-8 pt-6 border-t border-silver-200/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button onclick="switchPage(1)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-silver-200/25 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Kembali ke All About Me</span>
+                    </button>
+                    <button onclick="switchPage(3)" class="metallic-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2.5">
+                        <span>Lanjut ke Minat, Bakat & Kontak</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- PAGE 3: MINAT & KEAHLIAN, MINAT & BAKAT, DAN HUBUNGI SAYA             -->
+        <!-- ===================================================================== -->
+        <section id="page-3" class="page-hidden space-y-8 sm:space-y-10">
+            
+            <!-- Page 3 Header Banner -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 stagger-1">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-silver-200/25 text-xs font-semibold uppercase tracking-wider text-silver-200 mb-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> Potensi, Kreativitas & Koneksi
+                        </span>
+                        <h2 class="font-heading text-2xl sm:text-4xl font-extrabold metallic-text">
+                            Minat, Keahlian, Bakat & Kontak
+                        </h2>
+                    </div>
+                    <button onclick="switchPage(2)" class="self-start sm:self-auto px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-silver-200/25 text-xs sm:text-sm font-semibold text-white transition-all">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Page 2
+                    </button>
+                </div>
+            </div>
+
+            <!-- Minat & Keahlian Section -->
+            <div class="glass-reading-panel rounded-3xl p-6 sm:p-8 stagger-2">
+                <div class="flex items-center gap-3.5 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-lightbulb text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">Minat & Keahlian</h3>
+                        <p class="text-xs sm:text-sm text-silver-300">Kompetensi Personal, Komunikasi & Digital</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Skill 1 -->
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4 skill-float-1">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 border border-silver-200/30 flex items-center justify-center text-silver-100 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-white">Pengembangan Diri</h4>
+                            <p class="text-xs text-silver-300 mt-0.5">Pembelajaran berkelanjutan & kepemimpinan</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2 -->
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4 skill-float-2">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 border border-silver-200/30 flex items-center justify-center text-silver-100 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-white">Kreativitas</h4>
+                            <p class="text-xs text-silver-300 mt-0.5">Inovasi ide kegiatan & media visual</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 3 -->
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4 skill-float-3">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 border border-silver-200/30 flex items-center justify-center text-silver-100 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-white">Teknologi Digital</h4>
+                            <p class="text-xs text-silver-300 mt-0.5">Pengelolaan media center & sistem informasi</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4 -->
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4 skill-float-2">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 border border-silver-200/30 flex items-center justify-center text-silver-100 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-white">Komunikasi & Kolaborasi</h4>
+                            <p class="text-xs text-silver-300 mt-0.5">Sinergi tim lintas organisasi & pelajar</p>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5 -->
+                    <div class="glass-card rounded-2xl p-5 flex items-center gap-4 sm:col-span-2 lg:col-span-2 skill-float-1">
+                        <div class="w-12 h-12 rounded-xl bg-white/10 border border-silver-200/30 flex items-center justify-center text-silver-100 text-xl flex-shrink-0">
+                            <i class="fa-solid fa-microphone-lines"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-bold text-base text-white">Public Speaking</h4>
+                            <p class="text-xs text-silver-300 mt-0.5">Penyampaian gagasan yang jelas, persuasif, dan terstruktur di depan publik</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Minat & Bakat Section -->
+            <div class="glass-reading-panel rounded-3xl p-6 sm:p-8 stagger-3">
+                <div class="flex items-center gap-3.5 mb-6">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-music text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-heading text-xl sm:text-2xl font-bold text-white">Minat & Bakat</h3>
+                        <p class="text-xs sm:text-sm text-silver-300">Seni Pelayanan, Musik & Eksplorasi Teknologi</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Bakat 1: Rebana -->
+                    <div class="glass-card rounded-2xl p-5 text-center space-y-3 group">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-white/15 to-white/5 border border-silver-200/30 flex items-center justify-center text-2xl text-silver-100 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                            <i class="fa-solid fa-drum"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Rebana</h4>
+                        <p class="text-xs text-silver-300">Seni musik ritmis dalam pelayanan</p>
+                    </div>
+
+                    <!-- Bakat 2: Banners -->
+                    <div class="glass-card rounded-2xl p-5 text-center space-y-3 group">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-white/15 to-white/5 border border-silver-200/30 flex items-center justify-center text-2xl text-silver-100 group-hover:scale-110 group-hover:-rotate-6 transition-transform">
+                            <i class="fa-solid fa-flag"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Banners</h4>
+                        <p class="text-xs text-silver-300">Ekspresi gerak kreatif & pujian</p>
+                    </div>
+
+                    <!-- Bakat 3: Menyanyi -->
+                    <div class="glass-card rounded-2xl p-5 text-center space-y-3 group">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-white/15 to-white/5 border border-silver-200/30 flex items-center justify-center text-2xl text-silver-100 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+                            <i class="fa-solid fa-microphone"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Menyanyi</h4>
+                        <p class="text-xs text-silver-300">Olah vokal & seni tarik suara</p>
+                    </div>
+
+                    <!-- Bakat 4: Bidang Teknologi -->
+                    <div class="glass-card rounded-2xl p-5 text-center space-y-3 group">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-white/15 to-white/5 border border-silver-200/30 flex items-center justify-center text-2xl text-silver-100 group-hover:scale-110 group-hover:-rotate-6 transition-transform">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <h4 class="font-heading font-bold text-lg text-white">Bidang Teknologi</h4>
+                        <p class="text-xs text-silver-300">Eksplorasi perangkat & solusi digital</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hubungi Saya Section -->
+            <div class="glass-card rounded-3xl p-6 sm:p-10 relative overflow-hidden stagger-4">
+                <div class="absolute -right-12 -bottom-12 w-56 h-56 bg-silver-200/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="max-w-3xl mx-auto text-center space-y-3 mb-8">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-silver-200/30 text-xs font-bold uppercase tracking-wider text-silver-100">
+                        <i class="fa-solid fa-paper-plane"></i> Mari Terhubung
+                    </span>
+                    <h3 class="font-heading text-2xl sm:text-3xl font-extrabold metallic-text">
+                        Hubungi Saya
+                    </h3>
+                    <p class="text-sm sm:text-base text-silver-200">
+                        Terbuka untuk diskusi, kolaborasi organisasi, pelayanan, maupun proyek kreatif.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto">
+                    
+                    <!-- Instagram Card -->
+                    <a href="https://instagram.com/joonazxt." target="_blank" rel="noopener noreferrer" class="p-6 rounded-2xl bg-navy-900/80 hover:bg-navy-800/95 border border-silver-200/30 hover:border-silver-100 transition-all flex items-center justify-between gap-4 group">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-silver-100 via-silver-300 to-silver-500 text-navy-900 flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <div class="text-left">
+                                <span class="block text-xs uppercase tracking-wider text-silver-300 font-semibold">Instagram</span>
+                                <span class="block font-heading font-bold text-lg sm:text-xl text-white group-hover:text-silver-200 transition-colors">
+                                    @joonazxt.
+                                </span>
+                            </div>
+                        </div>
+                        <span class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-silver-100 group-hover:translate-x-1 transition-transform">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+                        </span>
+                    </a>
+
+                    <!-- Email Card with Direct Mailto & Copy Button -->
+                    <div class="p-6 rounded-2xl bg-navy-900/80 border border-silver-200/30 flex flex-col justify-between gap-4">
+                        <div class="flex items-center gap-4">
+                            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-silver-100 via-silver-300 to-silver-500 text-navy-900 flex items-center justify-center text-2xl shadow-lg flex-shrink-0">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <div class="min-w-0 flex-1 text-left">
+                                <span class="block text-xs uppercase tracking-wider text-silver-300 font-semibold">Email</span>
+                                <a href="mailto:rifkytambuwun@gmail.com" class="block font-heading font-bold text-base sm:text-lg text-white hover:text-silver-200 truncate transition-colors">
+                                    rifkytambuwun@gmail.com
+                                </a>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2.5 pt-1">
+                            <a href="mailto:rifkytambuwun@gmail.com" class="flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 border border-silver-200/25 text-xs sm:text-sm font-semibold text-white text-center transition-all">
+                                <i class="fa-solid fa-paper-plane mr-1.5"></i> Kirim Email
+                            </a>
+                            <button onclick="copyEmail()" class="metallic-btn py-2.5 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-1.5">
+                                <i class="fa-regular fa-copy"></i>
+                                <span>Salin</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Return to Page 1 CTA -->
+                <div class="mt-8 pt-6 border-t border-silver-200/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                    <button onclick="switchPage(2)" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/15 border border-silver-200/25 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Kembali ke Pendidikan & Prestasi</span>
+                    </button>
+                    <button onclick="switchPage(1)" class="metallic-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl text-sm sm:text-base flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-house"></i>
+                        <span>Kembali ke Halaman Utama (Page 1)</span>
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Toast Notification for Copy Email -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="px-5 py-3.5 rounded-2xl bg-navy-900/95 backdrop-blur-xl border border-silver-100/50 shadow-2xl flex items-center gap-3 text-white">
+            <div class="w-8 h-8 rounded-full bg-gradient-to-br from-silver-100 to-silver-400 text-navy-900 flex items-center justify-center font-bold">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div>
+                <p class="text-sm font-bold text-white">Email Berhasil Disalin!</p>
+                <p class="text-xs text-silver-300">rifkytambuwun@gmail.com</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-silver-200/15 bg-navy-950/80 backdrop-blur-lg mt-auto">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <p class="text-sm font-semibold text-silver-100">
+                    &copy; 2026 Rifky Jonathan Tambuwun. All Rights Reserved.
+                </p>
+                <p class="text-xs text-silver-400 mt-0.5">
+                    Sonder, Kab. Minahasa • Tomohon, Sulawesi Utara
+                </p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="switchPage(1)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-silver-200/15 text-xs font-medium text-silver-200 transition-colors">Page 1</button>
+                <button onclick="switchPage(2)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-silver-200/15 text-xs font-medium text-silver-200 transition-colors">Page 2</button>
+                <button onclick="switchPage(3)" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/15 border border-silver-200/15 text-xs font-medium text-silver-200 transition-colors">Page 3</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Navigation, Clipboard & Background Constellation Script -->
+    <script>
+        let currentPage = 1;
+
+        function switchPage(pageNumber) {
+            if (pageNumber === currentPage) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+
+            for (let i = 1; i <= 3; i++) {
+                const section = document.getElementById(`page-${i}`);
+                const btn = document.getElementById(`nav-btn-${i}`);
+                
+                if (i === pageNumber) {
+                    section.classList.remove('page-hidden');
+                    section.classList.remove('page-active');
+                    void section.offsetWidth; 
+                    section.classList.add('page-active');
+                    
+                    btn.classList.add('nav-pill-active');
+                } else {
+                    section.classList.remove('page-active');
+                    section.classList.add('page-hidden');
+                    btn.classList.remove('nav-pill-active');
+                }
+            }
+
+            currentPage = pageNumber;
+
+            const mobileBadge = document.getElementById('mobilePageBadge');
+            if (mobileBadge) {
+                mobileBadge.textContent = `Page ${pageNumber} / 3`;
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyEmail() {
+            const email = 'rifkytambuwun@gmail.com';
+            const tempInput = document.createElement('textarea');
+            tempInput.value = email;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Gagal menyalin email:', err);
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toastNotification');
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        window.onload = function () {
+            const canvas = document.getElementById('bgCanvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let particles = [];
+
+            function resizeCanvas() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                initParticles();
+            }
+
+            function initParticles() {
+                particles = [];
+                const particleCount = Math.min(Math.floor((width * height) / 18000), 65);
+                for (let i = 0; i < particleCount; i++) {
+                    particles.push({
+                        x: Math.random() * width,
+                        y: Math.random() * height,
+                        vx: (Math.random() - 0.5) * 0.42,
+                        vy: (Math.random() - 0.5) * 0.42,
+                        radius: Math.random() * 1.8 + 0.7,
+                        alpha: Math.random() * 0.55 + 0.25
+                    });
+                }
+            }
+
+            function animateParticles() {
+                ctx.clearRect(0, 0, width, height);
+
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(226, 232, 240, ${p.alpha})`;
+                    ctx.fill();
+
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const p2 = particles[j];
+                        const dx = p.x - p2.x;
+                        const dy = p.y - p2.y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+
+                        if (dist < 135) {
+                            ctx.beginPath();
+                            ctx.strokeStyle = `rgba(203, 213, 225, ${(1 - dist / 135) * 0.16})`;
+                            ctx.lineWidth = 0.8;
+                            ctx.moveTo(p.x, p.y);
+                            ctx.lineTo(p2.x, p2.y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+
+                requestAnimationFrame(animateParticles);
+            }
+
+            window.addEventListener('resize', resizeCanvas);
+            resizeCanvas();
+            animateParticles();
+        };
+    </script>
+</body>
+</html>
